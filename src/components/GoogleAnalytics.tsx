@@ -16,8 +16,8 @@ export default function GoogleAnalytics() {
 
     if (!window.gtag) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function (...args: unknown[]) {
-        window.dataLayer?.push(args);
+      window.gtag = function () {
+        window.dataLayer?.push(arguments);
       };
     }
 

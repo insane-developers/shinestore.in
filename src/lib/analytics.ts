@@ -2,7 +2,7 @@ type AnalyticsParams = Record<string, string | number | boolean>;
 
 declare global {
   interface Window {
-    dataLayer?: unknown[][];
+    dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     shineAnalyticsMeasurementId?: string;
   }
