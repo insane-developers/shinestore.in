@@ -2,6 +2,7 @@
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const Hero = () => {
   const router = useRouter();
@@ -39,13 +40,19 @@ const Hero = () => {
           </p>
           <div className="flex flex-wrap gap-4">
             <button
-              onClick={scrollToProducts}
+              onClick={() => {
+                trackAnalyticsEvent("cta_click", { cta_name: "get_started" });
+                scrollToProducts();
+              }}
               className="bg-[#B472F5] hover:bg-[#a15ee6] text-white font-semibold py-3 px-8 rounded-md transition-all"
             >
               Get Started
             </button>
             <button
-              onClick={() => router.push("/catalog")}
+              onClick={() => {
+                trackAnalyticsEvent("cta_click", { cta_name: "view_catalog" });
+                router.push("/catalog");
+              }}
               className="bg-transparent border border-gray-400 hover:border-white text-white font-semibold py-3 px-8 rounded-md transition-all"
             >
               View Catalog

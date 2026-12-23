@@ -63,10 +63,10 @@ export default function PrivacyPolicy() {
       content: (
         <>
           <p className="text-gray-600 leading-relaxed mb-4">
-            Our website uses cookies to enhance user experience. Cookies help us analyze web traffic, remember user preferences, and keep track of your session.
+            We use Google Analytics 4 to understand website traffic and improve our services. It may collect page views, time spent, interactions with key links and buttons, approximate location, device, and browser information. We do not send form contents or contact details to Google Analytics. Google may use cookies or similar technologies to provide these analytics.
           </p>
           <p className="text-gray-600 leading-relaxed">
-            You can choose to accept or decline cookies through your browser settings. Declining cookies may prevent you from taking full advantage of the website features.
+            Google Analytics data is processed by Google under its applicable terms and privacy policy. You can limit cookies through your browser settings or use Google’s Analytics opt-out tools. Demographic reporting may depend on Google Signals settings and applicable consent requirements.
           </p>
         </>
       ),

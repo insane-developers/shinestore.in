@@ -2,6 +2,7 @@
 import React from "react";
 import { Briefcase, CheckCircle2 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const BulkSupply = () => {
   const router = useRouter();
@@ -41,13 +42,23 @@ const BulkSupply = () => {
 
             <div className="flex flex-wrap gap-4">
               <button
-                onClick={() => router.push("/institutional#rfq")}
+                onClick={() => {
+                  trackAnalyticsEvent("cta_click", {
+                    cta_name: "institutional_inquiry",
+                  });
+                  router.push("/institutional#rfq");
+                }}
                 className="bg-white hover:bg-gray-100 text-[#08734A] font-bold py-3 px-8 rounded-lg transition-colors"
               >
                 Inquire Now
               </button>
               <button
-                onClick={() => router.push("/catalog")}
+                onClick={() => {
+                  trackAnalyticsEvent("cta_click", {
+                    cta_name: "download_catalog",
+                  });
+                  router.push("/catalog");
+                }}
                 className="border border-green-300 hover:border-white hover:bg-white/10 text-white font-bold py-3 px-8 rounded-lg transition-colors"
               >
                 Download Catalog

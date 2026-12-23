@@ -14,6 +14,7 @@ import {
   FileSearch,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const CatalogWaitlist = () => {
   const router = useRouter();
@@ -46,6 +47,7 @@ const CatalogWaitlist = () => {
         );
 
         if (response.ok) {
+          trackAnalyticsEvent("generate_lead", { lead_type: "catalog_request" });
           setSubmitted(true);
         } else {
           console.error("Failed to submit email");
