@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +21,7 @@ export default function Navbar() {
 
   const handleNavigation = (sectionId: string) => {
     setIsOpen(false);
+    trackAnalyticsEvent("navigation_click", { destination: sectionId });
 
     if (sectionId === "institutional") {
       router.push("/institutional");

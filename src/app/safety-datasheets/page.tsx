@@ -15,6 +15,7 @@ import {
   Info
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 // ==========================================
 // CONFIGURATION: Paste your OneDrive or Google Drive shared folder link here.
@@ -67,6 +68,7 @@ export default function SafetyDatasheets() {
       const responseData = await response.json();
 
       if (response.ok) {
+        trackAnalyticsEvent("generate_lead", { lead_type: "compliance_request" });
         toast({
           title: "Request Submitted!",
           description: `Thank you, ${formData.name}. We've received your request for the ${formData.docType} of "${formData.product}". We will email the documents to ${formData.email} shortly.`,

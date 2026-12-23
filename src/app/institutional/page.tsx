@@ -23,6 +23,7 @@ import {
   Mail
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 export default function InstitutionalRFQ() {
   const { toast } = useToast();
@@ -232,6 +233,7 @@ Contact: contact@shinestore.in | +91 9443106008`;
       const responseData = await response.json();
 
       if (response.ok) {
+        trackAnalyticsEvent("generate_lead", { lead_type: "rfq" });
         toast({
           title: "RFQ Submitted Successfully!",
           description: `Thank you, ${formData.name}. Your quote request has been routed to our B2B team. A customized quote will be sent to ${formData.email} within 24 hours.`,
